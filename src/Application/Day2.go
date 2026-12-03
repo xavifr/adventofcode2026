@@ -17,8 +17,10 @@ func (d *Day2) Part1(input *bufio.Scanner) error {
 
 	d2pos := Domain.Day2Pos{
 		Benchs: 0,
-		RelPos: 0,
+		RelPos: d.program[0],
 	}
+
+	d.program = d.program[1:]
 	for _, p := range d.program {
 		d2pos.Jump(p)
 	}
