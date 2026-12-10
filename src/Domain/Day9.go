@@ -70,18 +70,6 @@ func (dc *Day9Circuit) GetPendings() {
 	dc.PendingVisit = unique(pendings)
 }
 
-func unique[T comparable](items []T) []T {
-	seen := make(map[T]struct{}, len(items))
-	result := make([]T, 0, len(items))
-
-	for _, item := range items {
-		if _, exists := seen[item]; !exists {
-			seen[item] = struct{}{}
-			result = append(result, item)
-		}
-	}
-	return result
-}
 
 func (dc *Day9Circuit) getNearDamaged(coord D9Coord) []D9Coord {
 	coords := []D9Coord{}
